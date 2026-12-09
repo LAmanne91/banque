@@ -7,19 +7,24 @@
   <style>
     :root {
       --primary: #007a5e;
-      --primary-dark: #005742;
-      --accent: #e6b800;
-      --bg: #f3f5f7;
+      --primary-soft: rgba(0, 122, 94, 0.12);
+      --bg: #f4f6f8;
       --card: #ffffff;
       --text: #111827;
       --muted: #6b7280;
+      --border: #e5e7eb;
     }
 
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
-      background: #0d0f12;
+      background: #0b0d10;
       color: var(--text);
       display: flex;
       justify-content: center;
@@ -31,39 +36,69 @@
       width: 100%;
       max-width: 420px;
       height: 100vh;
-      max-height: 860px;
+      max-height: 880px;
       background: var(--bg);
       position: relative;
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      box-shadow: 0 25px 70px rgba(0,0,0,0.65);
+      box-shadow: 0 28px 75px rgba(0, 0, 0, 0.7);
     }
 
     @media (min-width: 460px) {
-      .phone { border-radius: 38px; height: 820px; }
+      .phone {
+        border-radius: 40px;
+        height: 844px;
+      }
     }
 
     .topbar {
-      background: var(--primary);
-      color: #fff;
-      padding: 18px 20px;
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 18px;
       display: flex;
       align-items: center;
       justify-content: space-between;
+    }
+
+    .bank-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .bank-logo-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 800;
+      font-size: 13px;
+      display: grid;
+      place-items: center;
+      letter-spacing: -0.5px;
       transition: background 0.25s ease;
     }
 
-    .brand-title { font-weight: 700; font-size: 17px; letter-spacing: 0.2px; }
-    .brand-sub { font-size: 11px; opacity: 0.85; }
+    .bank-name {
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.15;
+    }
+
+    .bank-sub {
+      font-size: 11px;
+      color: var(--muted);
+    }
 
     .gear-btn {
-      background: rgba(255,255,255,0.14);
-      border: none;
-      color: #fff;
       width: 34px;
       height: 34px;
       border-radius: 50%;
+      border: 1px solid var(--border);
+      background: #f9fafb;
+      color: var(--text);
       font-size: 16px;
       cursor: pointer;
       display: grid;
@@ -72,98 +107,233 @@
 
     .screen {
       flex: 1;
-      padding: 20px;
+      padding: 14px 18px 18px;
       display: none;
       flex-direction: column;
       justify-content: space-between;
     }
-    .screen.active { display: flex; }
 
-    .card {
-      background: var(--card);
-      border-radius: 18px;
-      padding: 18px;
-      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
-      margin-bottom: 14px;
+    .screen.active {
+      display: flex;
     }
 
-    .label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 6px; }
-    .beneficiary { font-size: 18px; font-weight: 700; }
+    .recipient-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
+      align-self: center;
+    }
 
-    .amount-box {
+    .amount-panel {
+      background: #fff;
+      border: 1.5px solid var(--primary);
+      border-radius: 20px;
+      padding: 12px 14px;
+      margin: 10px 0 8px;
+      text-align: center;
+    }
+
+    .amount-caption {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .amount-display-row {
       display: flex;
       align-items: baseline;
       justify-content: center;
       gap: 6px;
-      padding: 14px 0 6px;
+      min-height: 48px;
+      overflow: hidden;
     }
 
-    .amount-input {
-      width: 190px;
-      border: none;
-      border-bottom: 2px solid var(--primary);
-      background: transparent;
-      font-size: 42px;
+    .amount-value {
+      font-size: 36px;
       font-weight: 800;
-      text-align: right;
+      letter-spacing: -1px;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
       color: var(--text);
-      outline: none;
     }
 
-    .currency { font-size: 28px; font-weight: 700; color: var(--primary); }
+    .amount-euro {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--primary);
+    }
 
-    .hint-bar {
-      text-align: center;
-      font-size: 12px;
-      color: var(--muted);
-      background: rgba(0,0,0,0.04);
-      padding: 10px 12px;
+    .methods-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .method-chip {
+      background: #fff;
+      border: 1.5px solid var(--border);
       border-radius: 12px;
-    }
-
-    .btn-primary {
-      width: 100%;
-      padding: 15px;
-      border: none;
-      border-radius: 14px;
-      background: var(--primary);
-      color: #fff;
-      font-size: 16px;
+      padding: 7px 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      font-size: 12px;
       font-weight: 700;
       cursor: pointer;
     }
 
-    /* Validation Apple Pay style */
+    .method-chip.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .logo-cb {
+      background: #004c97;
+      color: #fff;
+      padding: 2px 5px;
+      border-radius: 4px;
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    .logo-pp {
+      color: #003087;
+      font-weight: 800;
+      font-style: italic;
+      font-size: 12px;
+    }
+
+    .logo-ap {
+      background: #000;
+      color: #fff;
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    .keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .key-btn {
+      height: 52px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font-size: 22px;
+      font-weight: 700;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+
+    .key-btn:active {
+      background: #eef2f6;
+      transform: scale(0.98);
+    }
+
+    .key-sub {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .pay-cta {
+      width: 100%;
+      height: 50px;
+      border: none;
+      border-radius: 999px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.2s ease;
+    }
+
+    /* Écran Compte Chris Henri */
+    .account-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
+    }
+
+    .balance-big {
+      font-size: 38px;
+      font-weight: 800;
+      margin: 10px 0 6px;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.8px;
+    }
+
+    .delta-pill {
+      display: inline-block;
+      background: #dcfce7;
+      color: #166534;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+
+    /* Overlay validation Apple Pay */
     .overlay-pay {
       position: absolute;
       inset: 0;
-      background: rgba(12, 14, 18, 0.92);
+      background: rgba(10, 12, 16, 0.93);
       backdrop-filter: blur(12px);
       display: none;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       color: #fff;
-      z-index: 20;
+      z-index: 25;
       text-align: center;
       padding: 24px;
     }
-    .overlay-pay.show { display: flex; }
+
+    .overlay-pay.show {
+      display: flex;
+    }
 
     .ring-wrap {
-      width: 118px;
-      height: 118px;
+      width: 116px;
+      height: 116px;
       position: relative;
       display: grid;
       place-items: center;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
     }
 
     .ring-circle {
       width: 104px;
       height: 104px;
       border-radius: 50%;
-      border: 4px solid rgba(255,255,255,0.2);
+      border: 4px solid rgba(255, 255, 255, 0.2);
       border-top-color: #34d399;
       animation: spin 0.75s linear infinite;
       position: absolute;
@@ -184,39 +354,29 @@
       transform: scale(0.5);
       transition: all 0.25s ease;
     }
-    .checkmark.show { opacity: 1; transform: scale(1); }
 
-    @keyframes spin { to { transform: rotate(360deg); } }
-
-    /* Compte Chris Henri */
-    .balance-big {
-      font-size: 38px;
-      font-weight: 800;
-      color: var(--text);
-      margin: 8px 0;
-      font-variant-numeric: tabular-nums;
+    .checkmark.show {
+      opacity: 1;
+      transform: scale(1);
     }
 
-    .delta-pill {
-      display: inline-block;
-      background: #dcfce7;
-      color: #166534;
-      font-weight: 700;
-      font-size: 13px;
-      padding: 5px 10px;
-      border-radius: 999px;
+    @keyframes spin {
+      to { transform: rotate(360deg); }
     }
 
     /* Modale banques */
     .modal-bank {
       position: absolute;
       inset: 0;
-      background: rgba(0,0,0,0.5);
+      background: rgba(0, 0, 0, 0.45);
       display: none;
       align-items: flex-end;
-      z-index: 30;
+      z-index: 35;
     }
-    .modal-bank.show { display: flex; }
+
+    .modal-bank.show {
+      display: flex;
+    }
 
     .sheet {
       width: 100%;
@@ -230,7 +390,7 @@
       padding: 13px 14px;
       margin-bottom: 8px;
       border-radius: 12px;
-      border: 1px solid #e5e7eb;
+      border: 1px solid var(--border);
       background: #fff;
       display: flex;
       justify-content: space-between;
@@ -243,216 +403,343 @@
 </head>
 <body>
   <div class="phone">
-    <div class="topbar" id="topbar">
-      <div>
-        <div class="brand-title" id="bankName">Crédit Agricole</div>
-        <div class="brand-sub">Virement instantané SEPA</div>
+    <!-- Barre supérieure -->
+    <div class="topbar">
+      <div class="bank-brand">
+        <div class="bank-logo-badge" id="bankBadge">CA</div>
+        <div>
+          <div class="bank-name" id="bankName">Crédit Agricole</div>
+          <div class="bank-sub" id="bankSub">Virement instantané</div>
+        </div>
       </div>
-      <button class="gear-btn" id="gearBtn" title="Choisir la banque">⚙</button>
+      <button class="gear-btn" id="gearBtn" title="Changer d'interface">⚙</button>
     </div>
 
-    <!-- ÉCRAN 1 : VIREMENT -->
+    <!-- Écran 1 : Pavé numérique & montant (7 chiffres visibles) -->
     <div class="screen active" id="screenTransfer">
       <div>
-        <div class="card">
-          <div class="label">Bénéficiaire</div>
-          <div class="beneficiary">Chris Henri</div>
-          <div style="font-size:13px;color:var(--muted);margin-top:4px;">FR76 •••• •••• •••• •••• 9034</div>
+        <div class="recipient-pill">
+          <span>Bénéficiaire :</span>
+          <strong>Chris Henri</strong>
         </div>
 
-        <div class="card">
-          <div class="label">Montant du virement</div>
-          <div class="amount-box">
-            <input type="number" id="amountInput" class="amount-input" value="1000" min="1" step="1" />
-            <span class="currency">€</span>
+        <div class="amount-panel">
+          <div class="amount-caption">Montant du virement (max 7 chiffres)</div>
+          <div class="amount-display-row">
+            <span class="amount-value" id="amountDisplay">1 000</span>
+            <span class="amount-euro">€</span>
           </div>
+        </div>
+
+        <div class="methods-strip">
+          <button type="button" class="method-chip" data-method="CB">
+            <span class="logo-cb">CB</span>
+            <span>Carte</span>
+          </button>
+          <button type="button" class="method-chip" data-method="PayPal">
+            <span class="logo-pp">PayPal</span>
+          </button>
+          <button type="button" class="method-chip selected" data-method="Apple Pay">
+            <span class="logo-ap"> Pay</span>
+          </button>
         </div>
       </div>
 
       <div>
-        <div class="hint-bar">
-          Appuyez sur <strong>Vol +</strong> (ou touche <strong>+</strong> / <strong>↑</strong>) pour valider le virement instantané
+        <div class="keypad" id="keypad">
+          <button type="button" class="key-btn" data-digit="1">1</button>
+          <button type="button" class="key-btn" data-digit="2">2</button>
+          <button type="button" class="key-btn" data-digit="3">3</button>
+          <button type="button" class="key-btn" data-digit="4">4</button>
+          <button type="button" class="key-btn" data-digit="5">5</button>
+          <button type="button" class="key-btn" data-digit="6">6</button>
+          <button type="button" class="key-btn" data-digit="7">7</button>
+          <button type="button" class="key-btn" data-digit="8">8</button>
+          <button type="button" class="key-btn" data-digit="9">9</button>
+          <button type="button" class="key-btn" id="clearBtn"><span class="key-sub">C</span></button>
+          <button type="button" class="key-btn" data-digit="0">0</button>
+          <button type="button" class="key-btn" id="backBtn"><span class="key-sub">⌫</span></button>
         </div>
-        <button class="btn-primary" id="triggerBtn" style="margin-top:10px;">Valider le virement</button>
+
+        <button type="button" class="pay-cta" id="confirmBtn">
+          <span class="logo-ap" id="ctaBadge"> Pay</span>
+          <span id="ctaLabel">Valider avec Apple Pay</span>
+        </button>
       </div>
     </div>
 
-    <!-- ÉCRAN 2 : COMPTE CHRIS HENRI -->
+    <!-- Écran 2 : Compte Chris Henri avec cumul sur la session -->
     <div class="screen" id="screenAccount">
-      <div>
-        <div class="card">
-          <div class="label">Titulaire du compte</div>
-          <div class="beneficiary">Chris Henri</div>
-          <div style="font-size:12px;color:var(--muted);margin-top:2px;" id="accountBankSub">Compte Courant • Crédit Agricole</div>
-          <div class="balance-big" id="balanceDisplay">9 034 €</div>
-          <span class="delta-pill" id="deltaDisplay">+ 1 000 € reçu</span>
+      <div class="account-card">
+        <div style="font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:0.6px;">
+          Compte • Chris Henri
         </div>
+        <div style="font-size:13px;color:var(--muted);margin-top:2px;" id="accountBankLine">
+          Crédit Agricole • Virement instantané
+        </div>
+        <div class="balance-big" id="balanceDisplay">9 034 €</div>
+        <span class="delta-pill" id="deltaDisplay">+ 1 000 € ajouté</span>
 
-        <div class="card">
-          <div class="label">Dernière opération</div>
-          <div style="display:flex;justify-content:space-between;font-weight:600;">
-            <span>Virement instantané</span>
-            <span id="lastTxAmount" style="color:#16a34a;">+ 1 000 €</span>
-          </div>
-          <div style="font-size:12px;color:var(--muted);margin-top:4px;">Exécuté à l'instant • Apple Pay</div>
+        <div style="margin-top:18px;padding-top:14px;border-top:1px solid var(--border);font-size:13px;display:flex;justify-content:space-between;">
+          <span style="color:var(--muted);">Cumul session</span>
+          <strong id="cumulDisplay" style="color:#16a34a;">+ 1 000 €</strong>
         </div>
       </div>
 
-      <button class="btn-primary" id="resetBtn">Nouveau virement</button>
+      <button type="button" class="pay-cta" id="newTransferBtn">Nouveau virement</button>
     </div>
 
-    <!-- OVERLAY VALIDATION APPLE PAY -->
+    <!-- Validation centrale Apple Pay -->
     <div class="overlay-pay" id="payOverlay">
       <div class="ring-wrap">
         <div class="ring-circle" id="ringCircle"></div>
         <div class="checkmark" id="checkmark">✓</div>
       </div>
-      <div style="font-size:19px;font-weight:700;" id="payStatus">Transfert instantané</div>
-      <div style="font-size:13px;opacity:0.75;margin-top:6px;">Apple Pay • Validation sécurisée</div>
+      <div style="font-size:19px;font-weight:700;" id="payTitle">Transfert instantané</div>
+      <div style="font-size:13px;opacity:0.75;margin-top:6px;" id="paySub"> Pay • Validation instantanée</div>
     </div>
 
-    <!-- SÉLECTEUR DE BANQUE -->
+    <!-- Sélecteur de banque -->
     <div class="modal-bank" id="bankModal">
       <div class="sheet">
-        <div class="label" style="margin-bottom:12px;">Interface bancaire</div>
-        <button class="bank-option" data-bank="Crédit Agricole" data-color="#007a5e"><span>Crédit Agricole</span><span>●</span></button>
-        <button class="bank-option" data-bank="HSBC" data-color="#db0011"><span>HSBC</span><span>●</span></button>
-        <button class="bank-option" data-bank="BNP" data-color="#00915a"><span>BNP</span><span>●</span></button>
-        <button class="bank-option" data-bank="Pennylane" data-color="#1e1b4b"><span>Pennylane</span><span>●</span></button>
-        <button class="bank-option" data-bank="Revolut" data-color="#0075eb"><span>Revolut</span><span>●</span></button>
+        <div style="font-size:12px;font-weight:700;color:var(--muted);margin-bottom:12px;text-transform:uppercase;">
+          Interface bancaire
+        </div>
+        <button type="button" class="bank-option" data-bank="Crédit Agricole" data-code="CA" data-color="#007a5e">
+          <span>Crédit Agricole</span><span>CA</span>
+        </button>
+        <button type="button" class="bank-option" data-bank="HSBC" data-code="HSBC" data-color="#db0011">
+          <span>HSBC</span><span>HSBC</span>
+        </button>
+        <button type="button" class="bank-option" data-bank="BNP" data-code="BNP" data-color="#00915a">
+          <span>BNP</span><span>BNP</span>
+        </button>
+        <button type="button" class="bank-option" data-bank="Pennylane" data-code="PL" data-color="#1e1b4b">
+          <span>Pennylane</span><span>PL</span>
+        </button>
+        <button type="button" class="bank-option" data-bank="Revolut" data-code="R" data-color="#0075eb">
+          <span>Revolut</span><span>R</span>
+        </button>
       </div>
     </div>
   </div>
 
-  <script>
-    const BASE_BALANCE = 9034;
-    let currentBalance = BASE_BALANCE;
-    let busy = false;
+  <!-- Placez un fichier apple-pay.mp3 (ou .wav) à côté de index.html sur GitHub pour jouer le son extrait de votre téléphone -->
+  <audio id="applePayAudio" preload="auto">
+    <source src="apple-pay.mp3" type="audio/mpeg" />
+    <source src="apple-pay.wav" type="audio/wav" />
+  </audio>
 
-    const topbar = document.getElementById("topbar");
-    const bankNameEl = document.getElementById("bankName");
-    const accountBankSub = document.getElementById("accountBankSub");
-    const amountInput = document.getElementById("amountInput");
+  <script>
+    const INITIAL_BALANCE = 9034;
+    const MAX_DIGITS = 7;
+
+    // Réinitialisé à 9034 uniquement à la réouverture / rechargement de la page
+    sessionStorage.removeItem("chrisHenriSessionBalance");
+    let currentBalance = INITIAL_BALANCE;
+    let accumulatedGain = 0;
+
+    let digitsStr = "1000";
+    let selectedMethod = "Apple Pay";
+    let isBusy = false;
+
+    const amountDisplay = document.getElementById("amountDisplay");
     const screenTransfer = document.getElementById("screenTransfer");
     const screenAccount = document.getElementById("screenAccount");
     const balanceDisplay = document.getElementById("balanceDisplay");
     const deltaDisplay = document.getElementById("deltaDisplay");
-    const lastTxAmount = document.getElementById("lastTxAmount");
+    const cumulDisplay = document.getElementById("cumulDisplay");
     const payOverlay = document.getElementById("payOverlay");
     const ringCircle = document.getElementById("ringCircle");
     const checkmark = document.getElementById("checkmark");
-    const payStatus = document.getElementById("payStatus");
+    const payTitle = document.getElementById("payTitle");
+    const paySub = document.getElementById("paySub");
     const bankModal = document.getElementById("bankModal");
+    const bankNameEl = document.getElementById("bankName");
+    const bankBadgeEl = document.getElementById("bankBadge");
+    const accountBankLine = document.getElementById("accountBankLine");
+    const ctaBadge = document.getElementById("ctaBadge");
+    const ctaLabel = document.getElementById("ctaLabel");
+    const applePayAudio = document.getElementById("applePayAudio");
 
-    function formatEur(num) {
-      return Math.round(num).toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " €";
+    function formatNumber(n) {
+      return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ");
     }
 
-    function playApplePayChime() {
+    function renderAmount() {
+      const val = parseInt(digitsStr || "0", 10);
+      amountDisplay.textContent = formatNumber(val);
+    }
+
+    function saveSessionState() {
+      sessionStorage.setItem(
+        "chrisHenriSessionBalance",
+        JSON.stringify({ currentBalance, accumulatedGain })
+      );
+    }
+
+    function playApplePaySound() {
+      if (applePayAudio && applePayAudio.currentSrc) {
+        applePayAudio.currentTime = 0;
+        applePayAudio.play().catch(() => playFallbackChime());
+      } else {
+        playFallbackChime();
+      }
+    }
+
+    function playFallbackChime() {
       try {
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
         const ctx = new AudioCtx();
-        const notes = [1046.5, 1318.5, 1567.98]; // C6, E6, G6
-        notes.forEach((freq, idx) => {
+        const notes = [1046.5, 1318.5, 1567.98];
+        notes.forEach((freq, i) => {
           const osc = ctx.createOscillator();
           const gain = ctx.createGain();
           osc.type = "sine";
           osc.frequency.value = freq;
-          const start = ctx.currentTime + idx * 0.085;
-          gain.gain.setValueAtTime(0.001, start);
-          gain.gain.exponentialRampToValueAtTime(0.16, start + 0.02);
-          gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.35);
+          const t = ctx.currentTime + i * 0.08;
+          gain.gain.setValueAtTime(0.001, t);
+          gain.gain.exponentialRampToValueAtTime(0.16, t + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.34);
           osc.connect(gain);
           gain.connect(ctx.destination);
-          osc.start(start);
-          osc.stop(start + 0.36);
+          osc.start(t);
+          osc.stop(t + 0.35);
         });
-      } catch (e) {}
+      } catch (_) {}
     }
 
-    function animateBalance(fromVal, toVal, duration = 1100) {
-      const startTime = performance.now();
-      function step(now) {
-        const progress = Math.min((now - startTime) / duration, 1);
-        const eased = 1 - Math.pow(1 - progress, 3);
+    function animateBalance(fromVal, toVal, duration = 1150) {
+      const start = performance.now();
+      function frame(now) {
+        const p = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - p, 3);
         const val = fromVal + (toVal - fromVal) * eased;
-        balanceDisplay.textContent = formatEur(val);
-        if (progress < 1) {
-          requestAnimationFrame(step);
+        balanceDisplay.textContent = formatNumber(val) + " €";
+        if (p < 1) {
+          requestAnimationFrame(frame);
         } else {
-          balanceDisplay.textContent = formatEur(toVal);
-          currentBalance = toVal;
+          balanceDisplay.textContent = formatNumber(toVal) + " €";
         }
       }
-      requestAnimationFrame(step);
+      requestAnimationFrame(frame);
     }
 
-    function runFakeTransfer() {
-      if (busy) return;
-      const transferAmount = Math.max(1, parseFloat(amountInput.value) || 1000);
-      busy = true;
+    function executeTransfer() {
+      if (isBusy) return;
+      const amount = Math.max(1, parseInt(digitsStr || "0", 10));
+      isBusy = true;
 
       ringCircle.classList.remove("done");
       checkmark.classList.remove("show");
-      payStatus.textContent = "Transfert instantané";
+      payTitle.textContent = "Transfert instantané";
+      paySub.textContent = `${selectedMethod} • ${formatNumber(amount)} €`;
       payOverlay.classList.add("show");
-      playApplePayChime();
+      playApplePaySound();
 
       setTimeout(() => {
         ringCircle.classList.add("done");
         checkmark.classList.add("show");
-        payStatus.textContent = "Validé";
+        payTitle.textContent = "Validé";
       }, 650);
 
       setTimeout(() => {
+        const previousBalance = currentBalance;
+        currentBalance += amount;
+        accumulatedGain += amount;
+        saveSessionState();
+
         payOverlay.classList.remove("show");
         screenTransfer.classList.remove("active");
         screenAccount.classList.add("active");
 
-        const startBal = BASE_BALANCE;
-        const targetBal = BASE_BALANCE + transferAmount;
-        deltaDisplay.textContent = "+ " + formatEur(transferAmount) + " reçu";
-        lastTxAmount.textContent = "+ " + formatEur(transferAmount);
-        balanceDisplay.textContent = formatEur(startBal);
+        deltaDisplay.textContent = `+ ${formatNumber(amount)} € reçu`;
+        cumulDisplay.textContent = `+ ${formatNumber(accumulatedGain)} €`;
+        balanceDisplay.textContent = formatNumber(previousBalance) + " €";
 
-        animateBalance(startBal, targetBal, 1200);
-        busy = false;
-      }, 1450);
+        animateBalance(previousBalance, currentBalance, 1150);
+        isBusy = false;
+      }, 1400);
     }
 
-    document.getElementById("triggerBtn").addEventListener("click", runFakeTransfer);
-    document.getElementById("resetBtn").addEventListener("click", () => {
+    // Pavé numérique (7 chiffres max)
+    document.querySelectorAll("[data-digit]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const d = btn.dataset.digit;
+        if (digitsStr === "0") {
+          digitsStr = d;
+        } else if (digitsStr.length < MAX_DIGITS) {
+          digitsStr += d;
+        }
+        renderAmount();
+      });
+    });
+
+    document.getElementById("clearBtn").addEventListener("click", () => {
+      digitsStr = "0";
+      renderAmount();
+    });
+
+    document.getElementById("backBtn").addEventListener("click", () => {
+      digitsStr = digitsStr.length > 1 ? digitsStr.slice(0, -1) : "0";
+      renderAmount();
+    });
+
+    // Méthodes avec logos (CB, PayPal, Apple Pay)
+    document.querySelectorAll(".method-chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        document.querySelectorAll(".method-chip").forEach((c) => c.classList.remove("selected"));
+        chip.classList.add("selected");
+        selectedMethod = chip.dataset.method;
+        ctaLabel.textContent = `Valider avec ${selectedMethod}`;
+        if (selectedMethod === "CB") {
+          ctaBadge.className = "logo-cb";
+          ctaBadge.textContent = "CB";
+        } else if (selectedMethod === "PayPal") {
+          ctaBadge.className = "logo-pp";
+          ctaBadge.style.background = "#fff";
+          ctaBadge.style.padding = "2px 6px";
+          ctaBadge.style.borderRadius = "5px";
+          ctaBadge.textContent = "PayPal";
+        } else {
+          ctaBadge.className = "logo-ap";
+          ctaBadge.style.background = "#000";
+          ctaBadge.style.color = "#fff";
+          ctaBadge.textContent = " Pay";
+        }
+      });
+    });
+
+    document.getElementById("confirmBtn").addEventListener("click", executeTransfer);
+
+    document.getElementById("newTransferBtn").addEventListener("click", () => {
       screenAccount.classList.remove("active");
       screenTransfer.classList.add("active");
     });
 
+    // Sélecteur de banque via roue crantée
     document.getElementById("gearBtn").addEventListener("click", () => {
       bankModal.classList.add("show");
     });
+
     bankModal.addEventListener("click", (e) => {
       if (e.target === bankModal) bankModal.classList.remove("show");
     });
 
-    document.querySelectorAll(".bank-option").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const name = btn.dataset.bank;
-        const color = btn.dataset.color;
+    document.querySelectorAll(".bank-option").forEach((opt) => {
+      opt.addEventListener("click", () => {
+        const name = opt.dataset.bank;
+        const code = opt.dataset.code;
+        const color = opt.dataset.color;
         bankNameEl.textContent = name;
-        accountBankSub.textContent = "Compte Courant • " + name;
-        topbar.style.background = color;
+        bankBadgeEl.textContent = code;
+        accountBankLine.textContent = `${name} • Virement instantané`;
         document.documentElement.style.setProperty("--primary", color);
         bankModal.classList.remove("show");
       });
     });
 
-    // Raccourcis clavier (+ / Flèche haut) pour simuler Vol +
-    window.addEventListener("keydown", (e) => {
-      if (document.activeElement === amountInput) return;
-      if (e.key === "+" || e.key === "=" || e.key === "ArrowUp") {
-        e.preventDefault();
-        runFakeTransfer();
-      }
-    });
+    renderAmount();
   </script>
 </body>
 </html>
