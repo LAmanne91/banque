@@ -8,6 +8,8 @@
     :root {
       --primary: #007a5e;
       --primary-soft: rgba(0, 122, 94, 0.12);
+      --danger: #dc2626;
+      --danger-soft: rgba(220, 38, 38, 0.12);
       --bg: #f3f5f7;
       --card: #ffffff;
       --text: #0f172a;
@@ -24,7 +26,6 @@
       margin: 0;
       padding: 0;
       width: 100%;
-      height: 100%;
       min-height: 100dvh;
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
@@ -40,7 +41,7 @@
       background: var(--bg);
     }
 
-    /* En-tête bancaire */
+    /* En-tête */
     .topbar {
       background: var(--card);
       border-bottom: 1px solid var(--border);
@@ -50,7 +51,7 @@
       justify-content: space-between;
       position: sticky;
       top: 0;
-      z-index: 10;
+      z-index: 15;
     }
 
     .bank-brand {
@@ -127,13 +128,12 @@
       display: flex;
     }
 
-    /* Cartes réalistes type appli bancaire */
     .bank-card {
       background: var(--card);
       border-radius: 20px;
       padding: 18px 20px;
       box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
-      border: 1px solid rgba(226, 232, 240, 0.7);
+      border: 1px solid rgba(226, 232, 240, 0.75);
       margin-bottom: 14px;
     }
 
@@ -158,7 +158,6 @@
       margin-top: 3px;
     }
 
-    /* Zone montant réaliste et cliquable */
     .amount-card {
       cursor: pointer;
       transition: border-color 0.2s ease, box-shadow 0.2s ease;
@@ -195,7 +194,6 @@
       margin-left: 8px;
     }
 
-    /* Moyens de paiement avec CB Visa Mastercard bien visible */
     .methods-grid {
       display: grid;
       grid-template-columns: 1.35fr 1fr 1fr;
@@ -260,7 +258,6 @@
       letter-spacing: -0.2px;
     }
 
-    /* Pavé numérique (affiché uniquement au clic sur le montant) */
     .keypad-box {
       display: none;
       flex-direction: column;
@@ -311,7 +308,6 @@
       touch-action: manipulation;
     }
 
-    /* Bouton principal */
     .primary-btn {
       width: 100%;
       height: 54px;
@@ -329,24 +325,41 @@
       touch-action: manipulation;
     }
 
-    .primary-btn:active {
-      opacity: 0.92;
+    .danger-btn {
+      width: 100%;
+      height: 54px;
+      border: none;
+      border-radius: 16px;
+      background: var(--danger);
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 18px rgba(220, 38, 38, 0.28);
+      touch-action: manipulation;
+    }
+
+    .secondary-btn {
+      width: 100%;
+      height: 48px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--card);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      touch-action: manipulation;
     }
 
     /* Écran Compte Chris Henri */
-    .session-banner {
-      background: var(--primary);
-      color: #ffffff;
-      border-radius: 14px;
-      padding: 12px 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 13px;
-      font-weight: 700;
-      margin-bottom: 14px;
-    }
-
     .balance-amount {
       font-size: clamp(34px, 9vw, 44px);
       font-weight: 900;
@@ -366,33 +379,124 @@
       border-radius: 999px;
     }
 
-    .op-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-top: 4px;
+    .received-badge.refunded {
+      background: var(--danger-soft);
+      color: var(--danger);
     }
 
-    .op-title {
-      font-size: 16px;
+    /* Pile de bannières de transfert */
+    .transfers-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .tx-banner {
+      background: var(--card);
+      border-radius: 18px;
+      padding: 15px 16px;
+      border: 1px solid rgba(226, 232, 240, 0.85);
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+      touch-action: manipulation;
+    }
+
+    .tx-banner:active {
+      transform: scale(0.99);
+    }
+
+    .tx-banner-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .tx-banner-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .tx-bank-thumb {
+      width: 36px;
+      height: 28px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .tx-bank-thumb img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+
+    .tx-title {
+      font-size: 15px;
       font-weight: 700;
       color: var(--text);
     }
 
-    .op-amount {
+    .tx-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .tx-plus {
       font-size: 16px;
       font-weight: 800;
       color: #16a34a;
+      white-space: nowrap;
     }
 
-    .op-meta {
-      font-size: 12px;
+    .tx-minus {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--danger);
+      white-space: nowrap;
+    }
+
+    /* Détail transfert */
+    .detail-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 11px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+      gap: 12px;
+    }
+
+    .detail-line:last-child {
+      border-bottom: none;
+    }
+
+    .detail-label {
       color: var(--muted);
-      margin-top: 8px;
-      line-height: 1.5;
+      font-weight: 600;
     }
 
-    /* Overlay validation central : VALIDER en gros */
+    .detail-val {
+      color: var(--text);
+      font-weight: 700;
+      text-align: right;
+      word-break: break-word;
+    }
+
+    /* Overlay validation central : VALIDER */
     .overlay-pay {
       position: fixed;
       inset: 0;
@@ -572,7 +676,6 @@
           </button>
         </div>
 
-        <!-- Pavé numérique masqué jusqu'au clic sur le montant -->
         <div class="keypad-box" id="keypadBox">
           <div class="keypad-grid">
             <button type="button" class="k-btn" data-digit="1">1</button>
@@ -595,14 +698,9 @@
       <button type="button" class="primary-btn" id="confirmBtn">Valider</button>
     </div>
 
-    <!-- ÉCRAN 2 : COMPTE CHRIS HENRI -->
+    <!-- ÉCRAN 2 : COMPTE CHRIS HENRI & PILE DE BANNIÈRES -->
     <div class="screen" id="screenAccount">
       <div>
-        <div class="session-banner">
-          <span>Cumul de la session</span>
-          <span id="bannerCumul">+ 1 000 €</span>
-        </div>
-
         <div class="bank-card">
           <div class="card-kicker">Titulaire du compte</div>
           <div class="holder-name">Chris Henri</div>
@@ -611,20 +709,61 @@
           <span class="received-badge" id="deltaDisplay">+ 1 000 € reçu</span>
         </div>
 
+        <div class="card-kicker" style="padding-left:4px;">Historique des virements (cliquer pour détails)</div>
+        <div class="transfers-stack" id="transfersStack"></div>
+      </div>
+
+      <button type="button" class="primary-btn" id="newTransferBtn">Nouveau virement</button>
+    </div>
+
+    <!-- ÉCRAN 3 : DÉTAIL DU TRANSFERT & ANNULATION / REMBOURSEMENT -->
+    <div class="screen" id="screenDetail">
+      <div>
         <div class="bank-card">
-          <div class="card-kicker">Dernière opération</div>
-          <div class="op-header">
-            <span class="op-title">Transfert réussi</span>
-            <span class="op-amount" id="txAmount">+ 1 000 €</span>
+          <div class="card-kicker">Informations du transfert</div>
+          <div class="detail-line">
+            <span class="detail-label">Statut</span>
+            <span class="detail-val" id="detailStatus">Transfert réussi</span>
           </div>
-          <div class="op-meta" id="txDetails">
-            IBAN : FR76 3000 6000 0112 3456 7890 189<br />
-            Date : —
+          <div class="detail-line">
+            <span class="detail-label">Montant</span>
+            <span class="detail-val" id="detailAmount">1 000 €</span>
+          </div>
+          <div class="detail-line">
+            <span class="detail-label">Émetteur</span>
+            <span class="detail-val" id="detailSender">Émetteur externe</span>
+          </div>
+          <div class="detail-line">
+            <span class="detail-label">Bénéficiaire</span>
+            <span class="detail-val">Chris Henri</span>
+          </div>
+          <div class="detail-line">
+            <span class="detail-label">Banque</span>
+            <span class="detail-val" id="detailBank">Crédit Agricole</span>
+          </div>
+          <div class="detail-line">
+            <span class="detail-label">Moyen</span>
+            <span class="detail-val" id="detailMethod">Apple Pay</span>
+          </div>
+          <div class="detail-line">
+            <span class="detail-label">IBAN</span>
+            <span class="detail-val" id="detailIban">FR76 3000 6000 0112 3456 7890 189</span>
+          </div>
+          <div class="detail-line">
+            <span class="detail-label">Référence</span>
+            <span class="detail-val" id="detailRef">VIR-9034-01</span>
+          </div>
+          <div class="detail-line">
+            <span class="detail-label">Date</span>
+            <span class="detail-val" id="detailDate">—</span>
           </div>
         </div>
       </div>
 
-      <button type="button" class="primary-btn" id="newTransferBtn">Nouveau virement</button>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <button type="button" class="danger-btn" id="cancelTransferBtn">ANNULER le transfert</button>
+        <button type="button" class="secondary-btn" id="backToAccountBtn">Retour au compte</button>
+      </div>
     </div>
 
     <!-- VALIDATION CENTRALE : VALIDER -->
@@ -636,7 +775,7 @@
       <div class="big-validate-text">VALIDER</div>
     </div>
 
-    <!-- MODALE PARAMÈTRES BANQUES -->
+    <!-- MODALE BANQUES -->
     <div class="modal-bank" id="bankModal">
       <div class="sheet">
         <div class="card-kicker" style="margin-bottom:12px;">Choisir la banque</div>
@@ -693,16 +832,20 @@
     (function () {
       const INITIAL_BALANCE = 9034;
       const FAKE_IBAN = "FR76 3000 6000 0112 3456 7890 189";
+      const SENDER_IBAN = "FR76 1820 6002 1098 7654 3210 044";
 
-      // Remise à 9034 uniquement au chargement / réouverture de l'application
-      try {
-        sessionStorage.removeItem("chrisHenriSession");
-      } catch (e) {}
-
+      // Réinitialisé à 9034 uniquement à la réouverture / rechargement de l'application
       let currentBalance = INITIAL_BALANCE;
-      let sessionCumul = 0;
       let digitsStr = "1000";
       let selectedMethod = "Apple Pay";
+      let currentBank = {
+        name: "Crédit Agricole",
+        img: "logo-ca.png",
+        code: "CA",
+        color: "#007a5e"
+      };
+      let transfers = [];
+      let selectedTransferId = null;
       let isBusy = false;
 
       const amountCard = document.getElementById("amountCard");
@@ -710,11 +853,10 @@
       const keypadBox = document.getElementById("keypadBox");
       const screenTransfer = document.getElementById("screenTransfer");
       const screenAccount = document.getElementById("screenAccount");
+      const screenDetail = document.getElementById("screenDetail");
       const balanceDisplay = document.getElementById("balanceDisplay");
       const deltaDisplay = document.getElementById("deltaDisplay");
-      const bannerCumul = document.getElementById("bannerCumul");
-      const txAmount = document.getElementById("txAmount");
-      const txDetails = document.getElementById("txDetails");
+      const transfersStack = document.getElementById("transfersStack");
       const payOverlay = document.getElementById("payOverlay");
       const ringCircle = document.getElementById("ringCircle");
       const checkmark = document.getElementById("checkmark");
@@ -724,6 +866,13 @@
       const bankFallbackCode = document.getElementById("bankFallbackCode");
       const accountBankSub = document.getElementById("accountBankSub");
       const applePayAudio = document.getElementById("applePayAudio");
+
+      function showScreen(target) {
+        screenTransfer.classList.remove("active");
+        screenAccount.classList.remove("active");
+        screenDetail.classList.remove("active");
+        target.classList.add("active");
+      }
 
       function formatNum(n) {
         return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ");
@@ -797,7 +946,63 @@
         requestAnimationFrame(frame);
       }
 
-      // 1. Clic sur le montant -> ouvre le pavé numérique
+      function renderTransfersStack() {
+        transfersStack.innerHTML = "";
+        transfers.forEach(function (item) {
+          const banner = document.createElement("div");
+          banner.className = "tx-banner";
+          banner.setAttribute("data-id", item.id);
+
+          const isRefund = item.type === "refund";
+          const amountClass = isRefund ? "tx-minus" : "tx-plus";
+          const sign = isRefund ? "- " : "+ ";
+          const titleText = isRefund ? "Remboursement émetteur" : "Transfert réussi";
+
+          banner.innerHTML =
+            '<div class="tx-banner-top">' +
+              '<div class="tx-banner-left">' +
+                '<div class="tx-bank-thumb">' +
+                  '<img src="' + item.bankImg + '" alt="' + item.bankName + '" onerror="this.style.display=\'none\'; this.parentNode.textContent=\'' + item.bankCode + '\';" />' +
+                '</div>' +
+                '<div>' +
+                  '<div class="tx-title">' + titleText + '</div>' +
+                  '<div class="tx-sub">' + item.bankName + ' • ' + item.date + '</div>' +
+                '</div>' +
+              '</div>' +
+              '<span class="' + amountClass + '">' + sign + formatEur(item.amount) + '</span>' +
+            '</div>' +
+            '<div class="tx-sub">IBAN : ' + item.iban + '</div>';
+
+          banner.addEventListener("click", function () {
+            openTransferDetail(item.id);
+          });
+
+          transfersStack.appendChild(banner);
+        });
+      }
+
+      function openTransferDetail(id) {
+        const item = transfers.find(function (t) { return t.id === id; });
+        if (!item) return;
+        selectedTransferId = item.id;
+
+        const isRefund = item.type === "refund";
+        document.getElementById("detailStatus").textContent = isRefund ? "Annulé / Remboursé" : "Transfert réussi";
+        document.getElementById("detailAmount").textContent = (isRefund ? "- " : "+ ") + formatEur(item.amount);
+        document.getElementById("detailSender").textContent = item.sender;
+        document.getElementById("detailBank").textContent = item.bankName;
+        document.getElementById("detailMethod").textContent = item.method;
+        document.getElementById("detailIban").textContent = item.iban;
+        document.getElementById("detailRef").textContent = item.ref;
+        document.getElementById("detailDate").textContent = item.date;
+
+        const cancelBtn = document.getElementById("cancelTransferBtn");
+        cancelBtn.style.display = isRefund ? "none" : "flex";
+
+        showScreen(screenDetail);
+      }
+
+      // Clic sur le montant -> ouvre le pavé numérique
       amountCard.addEventListener("click", function () {
         keypadBox.classList.add("open");
         amountCard.classList.add("editing");
@@ -808,13 +1013,12 @@
         amountCard.classList.remove("editing");
       });
 
-      // 2. Touches du pavé numérique
       document.querySelectorAll("[data-digit]").forEach(function (btn) {
         btn.addEventListener("click", function () {
           const d = btn.getAttribute("data-digit");
           if (digitsStr === "0") {
             digitsStr = d;
-          } else if (digitsStr.length < 7) {
+          } else {
             digitsStr += d;
           }
           renderAmount();
@@ -831,7 +1035,6 @@
         renderAmount();
       });
 
-      // 3. Sélection CB / PayPal / Apple Pay
       document.querySelectorAll(".method-btn").forEach(function (btn) {
         btn.addEventListener("click", function () {
           document.querySelectorAll(".method-btn").forEach(function (b) {
@@ -842,7 +1045,7 @@
         });
       });
 
-      // 4. Bouton Valider
+      // Validation d'un virement entrant
       document.getElementById("confirmBtn").addEventListener("click", function () {
         if (isBusy) return;
         const amount = Math.max(1, parseInt(digitsStr || "0", 10));
@@ -864,37 +1067,93 @@
         setTimeout(function () {
           const prevBalance = currentBalance;
           currentBalance += amount;
-          sessionCumul += amount;
 
-          try {
-            sessionStorage.setItem("chrisHenriSession", JSON.stringify({ currentBalance: currentBalance, sessionCumul: sessionCumul }));
-          } catch (e) {}
+          const newItem = {
+            id: "tx_" + Date.now() + "_" + Math.floor(Math.random() * 1000),
+            type: "incoming",
+            amount: amount,
+            sender: "Donneur d'ordre SEPA",
+            bankName: currentBank.name,
+            bankImg: currentBank.img,
+            bankCode: currentBank.code,
+            method: selectedMethod,
+            iban: FAKE_IBAN,
+            ref: "VIR-" + Math.floor(100000 + Math.random() * 900000),
+            date: formatNowDate()
+          };
+
+          transfers.unshift(newItem);
+          renderTransfersStack();
 
           payOverlay.classList.remove("show");
-          screenTransfer.classList.remove("active");
-          screenAccount.classList.add("active");
+          showScreen(screenAccount);
 
+          deltaDisplay.className = "received-badge";
           deltaDisplay.textContent = "+ " + formatEur(amount) + " reçu";
-          bannerCumul.textContent = "+ " + formatEur(sessionCumul);
-          txAmount.textContent = "+ " + formatEur(amount);
-          txDetails.innerHTML =
-            "IBAN : " + FAKE_IBAN + "<br />" +
-            "Montant : " + formatEur(amount) + " • " + selectedMethod + "<br />" +
-            "Date : " + formatNowDate();
-
           balanceDisplay.textContent = formatEur(prevBalance);
           animateBalance(prevBalance, currentBalance, 1150);
           isBusy = false;
         }, 1400);
       });
 
-      // 5. Bouton Nouveau virement
-      document.getElementById("newTransferBtn").addEventListener("click", function () {
-        screenAccount.classList.remove("active");
-        screenTransfer.classList.add("active");
+      // Bouton rouge ANNULER le transfert -> remboursement vers la personne qui a fait le virement
+      document.getElementById("cancelTransferBtn").addEventListener("click", function () {
+        if (isBusy || !selectedTransferId) return;
+        const original = transfers.find(function (t) { return t.id === selectedTransferId; });
+        if (!original || original.type === "refund") return;
+
+        isBusy = true;
+        ringCircle.classList.remove("done");
+        checkmark.classList.remove("show");
+        payOverlay.classList.add("show");
+        playApplePaySound();
+
+        setTimeout(function () {
+          ringCircle.classList.add("done");
+          checkmark.classList.add("show");
+        }, 650);
+
+        setTimeout(function () {
+          const prevBalance = currentBalance;
+          currentBalance = Math.max(0, currentBalance - original.amount);
+          original.type = "refund";
+
+          const refundBanner = {
+            id: "ref_" + Date.now() + "_" + Math.floor(Math.random() * 1000),
+            type: "refund",
+            amount: original.amount,
+            sender: original.sender,
+            bankName: original.bankName,
+            bankImg: original.bankImg,
+            bankCode: original.bankCode,
+            method: original.method,
+            iban: SENDER_IBAN,
+            ref: "RMB-" + original.ref,
+            date: formatNowDate()
+          };
+
+          transfers.unshift(refundBanner);
+          renderTransfersStack();
+
+          payOverlay.classList.remove("show");
+          showScreen(screenAccount);
+
+          deltaDisplay.className = "received-badge refunded";
+          deltaDisplay.textContent = "- " + formatEur(original.amount) + " remboursé";
+          balanceDisplay.textContent = formatEur(prevBalance);
+          animateBalance(prevBalance, currentBalance, 1150);
+          isBusy = false;
+        }, 1400);
       });
 
-      // 6. Roue crantée (Paramètres)
+      document.getElementById("backToAccountBtn").addEventListener("click", function () {
+        showScreen(screenAccount);
+      });
+
+      document.getElementById("newTransferBtn").addEventListener("click", function () {
+        showScreen(screenTransfer);
+      });
+
       document.getElementById("gearBtn").addEventListener("click", function () {
         bankModal.classList.add("show");
       });
@@ -907,20 +1166,22 @@
 
       document.querySelectorAll(".bank-option").forEach(function (opt) {
         opt.addEventListener("click", function () {
-          const name = opt.getAttribute("data-bank");
-          const imgSrc = opt.getAttribute("data-img");
-          const code = opt.getAttribute("data-code");
-          const color = opt.getAttribute("data-color");
+          currentBank = {
+            name: opt.getAttribute("data-bank"),
+            img: opt.getAttribute("data-img"),
+            code: opt.getAttribute("data-code"),
+            color: opt.getAttribute("data-color")
+          };
 
-          bankNameEl.textContent = name;
-          accountBankSub.textContent = "Compte Courant • " + name;
-          document.documentElement.style.setProperty("--primary", color);
+          bankNameEl.textContent = currentBank.name;
+          accountBankSub.textContent = "Compte Courant • " + currentBank.name;
+          document.documentElement.style.setProperty("--primary", currentBank.color);
 
-          bankFallbackCode.textContent = code;
+          bankFallbackCode.textContent = currentBank.code;
           bankFallbackCode.style.display = "none";
           bankHeaderImg.style.display = "block";
-          bankHeaderImg.alt = name;
-          bankHeaderImg.src = imgSrc;
+          bankHeaderImg.alt = currentBank.name;
+          bankHeaderImg.src = currentBank.img;
 
           bankModal.classList.remove("show");
         });
